@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6fb">
+<title>Exam Admin Portal</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/storage.js" defer></script>
+<script src="assets/js/admin.js" defer></script>
+</head>
+<body class="admin-page">
+<header class="topbar">
+  <div class="topbar-title">
+    <p class="brand">HCCDA-AI</p>
+    <h1>Exam Admin Portal</h1>
+  </div>
+  <div class="topbar-meta">
+    <button id="adminThemeBtn" class="theme-button" type="button" aria-pressed="false">Dark mode</button>
+    <button id="logoutBtn" class="secondary" type="button">Log out</button>
+  </div>
+</header>
+
+<main class="admin-main">
+  <p id="adminMessage" class="status-message" role="status" aria-live="polite"></p>
+
+  <nav class="admin-tabs" aria-label="Admin sections">
+    <button class="tab-button" type="button" data-view="questions" aria-selected="true">Questions</button>
+    <button class="tab-button" type="button" data-view="results" aria-selected="false">Student results</button>
+    <button class="tab-button" type="button" data-view="settings" aria-selected="false">Exam settings</button>
+  </nav>
+
+  <section id="questionsView" class="card admin-card">
+    <nav class="type-tabs" aria-label="Question type">
+      <button class="tab-button" type="button" data-type="tf" aria-selected="true">True / False</button>
+      <button class="tab-button" type="button" data-type="single" aria-selected="false">Single choice</button>
+      <button class="tab-button" type="button" data-type="multiple" aria-selected="false">Multiple choice</button>
+    </nav>
+    <div class="admin-toolbar">
+      <h2 id="questionSectionTitle">True / False questions</h2>
+      <button id="addQuestionBtn" class="primary" type="button">Add question</button>
+    </div>
+    <div id="questionList" class="question-list"></div>
+    <section id="questionEditor" class="card admin-card hidden" aria-labelledby="editorTitle">
+      <h2 id="editorTitle">Add question</h2>
+      <form id="questionForm">
+        <div class="form-field">
+          <label for="questionText">Question</label>
+          <textarea id="questionText" class="form-textarea" required></textarea>
+        </div>
+        <div class="form-field">
+          <label>Answer options</label>
+          <div id="optionEditor" class="option-editor"></div>
+          <button id="addOptionBtn" class="secondary" type="button">Add option</button>
+        </div>
+        <div class="form-field">
+          <label>Correct answer(s)</label>
+          <div id="correctOptions" class="correct-options"></div>
+        </div>
+        <p id="editorMessage" class="status-message" role="status"></p>
+        <div class="form-actions">
+          <button class="primary" type="submit">Save question</button>
+          <button id="cancelEditorBtn" class="secondary" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </section>
+
+  <section id="resultsView" class="card admin-card hidden">
+    <div class="admin-toolbar">
+      <div>
+        <h2>Student results</h2>
+        <p class="muted">Completed attempts saved by this local server, including answered count and tab changes.</p>
+      </div>
+      <button id="clearResultsBtn" class="danger-button" type="button">Clear results</button>
+    </div>
+    <div class="table-wrap">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Completed</th>
+            <th>Score</th>
+            <th>Answered</th>
+            <th>Tab changes</th>
+            <th>Submission</th>
+          </tr>
+        </thead>
+        <tbody id="resultsRows"></tbody>
+      </table>
+    </div>
+    <p id="resultsEmpty" class="empty-state hidden">No completed exam attempts have been saved on this browser.</p>
+  </section>
+
+  <section id="settingsView" class="card admin-card hidden">
+    <h2>Exam settings</h2>
+    <p class="muted">These settings apply to new exam attempts.</p>
+    <form id="settingsForm" class="settings-form">
+      <div class="form-field">
+        <label for="durationInput">Exam duration (minutes)</label>
+        <input id="durationInput" class="form-input" type="number" min="1" max="300" required>
+      </div>
+      <div class="form-field">
+        <label for="tabLimitInput">Tab changes before automatic submission</label>
+        <input id="tabLimitInput" class="form-input" type="number" min="1" max="20" required>
+        <p class="muted">Warnings appear before the limit is reached.</p>
+      </div>
+      <p id="settingsMessage" class="status-message" role="status"></p>
+      <button class="primary" type="submit">Save settings</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

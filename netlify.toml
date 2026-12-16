@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build:student"
+  publish = "dist/student"
+
+[[redirects]]
+  from = "/student"
+  to = "/index.html"
+  status = 200

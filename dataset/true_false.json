@@ -1,0 +1,69 @@
+{
+  "section": "True or False",
+  "type": "tf",
+  "points": 1,
+  "questions": [
+    {
+      "id": 1,
+      "question": "ModelArts provides automated model training and tuning. Developers do not need to select algorithms or adjust hyperparameters. This function greatly simplifies the development process and improves training efficiency.",
+      "options": ["True", "False"],
+      "answer": [0]
+    },
+    {
+      "id": 2,
+      "question": "Optical Character Recognition (OCR) is based on various techniques such as image preprocessing, table extraction, text localization, text recognition, and post-processing verification.",
+      "options": ["True", "False"],
+      "answer": [0]
+    },
+    {
+      "id": 3,
+      "question": "The problem abstraction in the requirement analysis prior to AI application development refers to abstracting, modeling, and converting real-world problems into problems that can be solved by AI.",
+      "options": ["True", "False"],
+      "answer": [0]
+    },
+    {
+      "id": 4,
+      "question": "AI Gallery is a platform designed to promote cooperation and sharing among AI developers. AI Gallery enables sharing of AI assets such as algorithms, container images, models, and workflows. Developers can directly obtain and use these AI assets, however, they cannot share their own models, algorithms, or datasets to AI Gallery or to others.",
+      "options": ["True", "False"],
+      "answer": [1]
+    },
+    {
+      "id": 5,
+      "question": "An AI testing task is typically designed to have multiple layers. The algorithm layer focuses on data accuracy, volume, security, and features.",
+      "options": ["True", "False"],
+      "answer": [1],
+      "verify": true
+    },
+    {
+      "id": 6,
+      "question": "The Pangu GNN model is able to make predictions about structured data.",
+      "options": ["True", "False"],
+      "answer": [0],
+      "verify": true
+    },
+    {
+      "id": 7,
+      "question": "A diffusion model generates all details of an image at once.",
+      "options": ["True", "False"],
+      "answer": [1]
+    },
+    {
+      "id": 8,
+      "question": "Machine learning and deep learning are two independent branches of AI. They use different theories to implement AI.",
+      "options": ["True", "False"],
+      "answer": [1]
+    },
+    {
+      "id": 9,
+      "question": "Positive prompts are used to help models generate images that meet expectations.",
+      "options": ["True", "False"],
+      "answer": [0]
+    },
+    {
+      "id": 10,
+      "question": "The goal of MCP is to create a universal standard to simplify the development and integration of AI applications.",
+      "options": ["True", "False"],
+      "answer": [0]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6fb">
+<title>HCCDA-AI Theory Exam</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="warningToast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<section id="startScreen" class="screen center-screen">
+  <div class="panel">
+    <p class="brand">HCCDA-AI</p>
+    <h1>Theory Exam</h1>
+    <p class="intro">Enter your name, review the instructions, and start when you are ready.</p>
+    <label class="field-label" for="studentName">Student name</label>
+    <input id="studentName" class="name-input" type="text" placeholder="Enter your full name" autocomplete="name">
+    <p id="nameErr" class="error" role="alert"></p>
+    <div class="instructions">
+      <h2>Exam instructions</h2>
+      <ul>
+        <li>You will have <strong id="durationInstruction">60 minutes</strong> to complete the exam. The timer starts when you select Start Exam.</li>
+        <li id="switchInstruction">Changing tabs or leaving the exam window will show a warning. A third tab change will automatically submit your exam.</li>
+        <li>Answer each question and submit your exam before time runs out.</li>
+      </ul>
+    </div>
+    <button id="startBtn" class="primary start-button" type="button">Start Exam</button>
+  </div>
+</section>
+
+<section id="examScreen" class="screen hidden">
+  <header class="topbar">
+    <div class="topbar-title">
+      <p class="brand">HCCDA-AI</p>
+      <h1>Theory Exam</h1>
+    </div>
+    <div class="topbar-meta">
+      <span class="meta-item">Student: <strong id="studentLabel"></strong></span>
+      <span class="meta-item">Answered: <strong id="answeredCount">0/0</strong></span>
+      <span class="meta-item">Time left: <strong id="timeLeft" class="timer">60:00</strong></span>
+      <button id="themeBtn" class="theme-button" type="button" aria-pressed="false">Dark mode</button>
+      <button id="submitBtn" class="submit-button" type="button">Submit exam</button>
+    </div>
+  </header>
+  <div class="exam-layout">
+    <aside id="navigator" class="card navigator" aria-label="Question navigator"></aside>
+    <main class="card question-card">
+      <h2 id="qTitle" class="question-heading"></h2>
+      <p id="qText" class="question-text"></p>
+      <div id="qOptions" class="options"></div>
+      <div class="question-footer">
+        <button id="nextBtn" class="next-button" type="button">Next</button>
+      </div>
+    </main>
+  </div>
+</section>
+
+<section id="resultScreen" class="screen center-screen hidden">
+  <div class="panel result-panel">
+    <p class="brand">HCCDA-AI</p>
+    <h2>Exam submitted</h2>
+    <p id="resName" class="muted"></p>
+    <p id="resReason" class="error"></p>
+    <p class="result-score" id="resScore"></p>
+    <p class="muted" id="resDetail"></p>
+    <p id="resSaveMessage" class="error" role="alert"></p>
+  </div>
+</section>
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/antiCheat.js"></script>
+<script src="assets/js/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+{
+  "section": "Multiple Choices",
+  "type": "multiple",
+  "points": 1,
+  "questions": [
+    {
+      "id": 31,
+      "question": "Which of the following technologies can be used for edge model optimization?",
+      "options": [
+        "Selection of a more appropriate optimizer",
+        "Network distillation",
+        "Model pruning",
+        "Model quantization"
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 32,
+      "question": "What are the functions of the scheduler and sampler when they are used together?",
+      "options": [
+        "Controlling the generation speed",
+        "Balancing quality and efficiency",
+        "Adjusting the temperature",
+        "Controlling the randomness strength"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "verify": true
+    },
+    {
+      "id": 33,
+      "question": "Which of the following are the challenges to voice interaction?",
+      "options": [
+        "Blocking",
+        "Syntax ambiguity",
+        "Noise",
+        "Audio source location"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "verify": true
+    },
+    {
+      "id": 34,
+      "question": "Which of the following are typical application scenarios of computer vision?",
+      "options": [
+        "Semantic segmentation",
+        "Image search",
+        "Vehicle detection",
+        "Semantic understanding"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 35,
+      "question": "Which of the following are the use cases for segmentation?",
+      "options": [
+        "Separation of the foreground and background in image editing",
+        "Scene understanding in autonomous driving",
+        "Generation of images with random noise",
+        "Optimization of line draft smoothness"
+      ],
+      "answer": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 36,
+      "question": "Which of the following are key factors that affect the quality of generated images?",
+      "options": [
+        "Resolution of sampling in the latent space",
+        "Step size of the denoising scheduler",
+        "UI design of the prompt text box",
+        "Prompt content"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": 37,
+      "question": "Which of the following are essential steps in a standard Retrieval-Augmented Generation (RAG) pipeline?",
+      "options": [
+        "Document chunking",
+        "Data vectorization",
+        "Relevant data retrieval",
+        "Answer generation"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 38,
+      "question": "Huawei Cloud Invoice OCR can automatically identify key information from invoice images and is commonly used by businesses to automate their financial reimbursement processes. Which of the following statements are true about Invoice OCR?",
+      "options": [
+        "It supports multiple access modes and can automatically connect to scanners, high-speed document scanners, or mobile phones to retrieve images.",
+        "It supports various invoices, including VAT general/special/electronic/roll invoices and itinerary/toll invoices.",
+        "It allows for multiple invoices in a single image. It can accurately identify multiple invoices of the same type, but it needs to identify invoices of different types separately.",
+        "It supports visual comparison. It can return position information and convert it into an Excel file for statistics and analysis."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "verify": true
+    },
+    {
+      "id": 39,
+      "question": "A company intends to adopt the AI development framework MindSpore for its development needs. Consequently, the company requires suitable computing devices. Which of the following options would be appropriate for purchase?",
+      "options": [
+        "Ascend NPU",
+        "CPU",
+        "GPU",
+        "TPU"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 40,
+      "question": "The Ascend migration toolchain facilitates easier Ascend cloud migration by migrating 80% of code with one click. Which of the following tools belong to the Ascend migration toolchain?",
+      "options": [
+        "Migration analysis tool",
+        "Model conversion tool",
+        "Accuracy comparison tool",
+        "Performance tuning tool",
+        "Application development tool"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "verify": true
+    },
+    {
+      "id": 41,
+      "question": "Which of the following limitations of Large Language Models (LLMs) can be alleviated by Retrieval-Augmented Generation (RAG)?",
+      "options": [
+        "Factual hallucinations",
+        "Lack of real-time knowledge",
+        "Limited applications",
+        "Data security concerns"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "verify": true
+    },
+    {
+      "id": 42,
+      "question": "Which of the following visual effects can be achieved using depth control?",
+      "options": [
+        "Background blur for highlighting the subject",
+        "Simulation of the stretching effect in macro photography",
+        "Enhanced sharpness of object edges",
+        "Balanced image exposure"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "verify": true
+    },
+    {
+      "id": 43,
+      "question": "Certificate OCR can be used in scenarios such as qualification certification and identity verification. Which of the following statements are true about the use cases of Certificate OCR?",
+      "options": [
+        "Certificate OCR can be used to verify the authenticity of the certificate holder's identity.",
+        "Certificate OCR can be used to identify key information in the certificate, saving time and improving efficiency.",
+        "Certificate OCR supports remote authentication, outputs all fields, and provides structured result data.",
+        "Certificate OCR primarily uses traditional machine learning algorithms to process and output structured result data."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "verify": true
+    },
+    {
+      "id": 44,
+      "question": "Which of the following services can a ModelArts model be deployed as?",
+      "options": [
+        "Offline service",
+        "Batch service",
+        "Edge service",
+        "Real-time service"
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "verify": true
+    },
+    {
+      "id": 45,
+      "question": "Chips dedicated to processing a large number of computing tasks in AI applications are called AI chips. Which of the following statements are true about AI chips?",
+      "options": [
+        "CPUs are suitable for complex logical operations. A CPU contains several to dozens of compute cores.",
+        "GPUs are known for their compatibility and are particularly well-suited for large-scale parallel computing tasks. Their design and manufacturing processes are mature.",
+        "ASICs can achieve ultimate performance and energy efficiency through the use of fixed algorithms. ASICs are expensive to mass produce.",
+        "The chip architecture of FPGAs can easily be programmed to adapt to algorithm iteration. The development period is short."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "verify": true
+    },
+    {
+      "id": 46,
+      "question": "ModelArts ExeML automates model design, parameter tuning and training, and model compression and deployment using labeled data. Which of the following models can be customized using ExeML?",
+      "options": [
+        "Text classification models",
+        "Object detection models",
+        "Sound classification models",
+        "Foundation models"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "verify": true
+    },
+    {
+      "id": 47,
+      "question": "An AI testing task typically uses a hierarchical structure. Besides the application layer and algorithm layer, which of the following are also included in this structure?",
+      "options": [
+        "Framework layer",
+        "Operator layer",
+        "Chip layer",
+        "Scheduling layer"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "verify": true
+    },
+    {
+      "id": 48,
+      "question": "Which of the following are part of the process of creating a dataset?",
+      "options": [
+        "Data collection",
+        "Data cleaning",
+        "Data analysis and understanding",
+        "Feature engineering"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "verify": true
+    },
+    {
+      "id": 49,
+      "question": "The self-attention mechanism is a core component of the Transformer architecture. Which of the following statements about this mechanism are true?",
+      "options": [
+        "It enables the model to capture dependencies between different positions in a sequence, regardless of distance.",
+        "It works by computing attention weights that determine how strongly each element in a sequence relates to every other element.",
+        "It can reduce model complexity.",
+        "It cannot capture long-range dependencies in the input."
+      ],
+      "answer": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 50,
+      "question": "Which of the following are applications of AI in optimizing processes?",
+      "options": [
+        "Automatic handling of repetitive tasks",
+        "Real-time data analysis and feedback",
+        "Intelligent allocation of resources",
+        "Replacement of humans in decision-making"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}
