@@ -79,35 +79,27 @@ function go(i) { cur = i; renderQuestion(); renderNav(); }
 async function submitExam(reason = '') {
   if (finished) return; finished = true;
   clearInterval(timer); AntiCheat.stop();
-  let score = 0, total = 0, correct = 0;
-  qs.forEach(q => {
-    total += q.points;
-    const a = answers[q.n] || [];
-    if (a.length === q.answer.length && a.every((v, i) => v === [...q.answer].sort()[i])) { score += q.points; correct++; }
-  });
   $('resName').textContent = `Student: ${student}`;
   $('resReason').textContent = reason;
-  $('resScore').textContent = `${score} / ${total}`;
-  $('resDetail').textContent = `Correct: ${correct} of ${qs.length} | Answered: ${Object.values(answers).filter(a => a.length).length}`;
+  $('resScore').textContent = 'Submitting...';
+  $('resDetail').textContent = `Answered: ${Object.values(answers).filter(a => a.length).length} of ${qs.length}`;
   $('resSaveMessage').textContent = '';
   try {
     const answeredQuestions = qs.filter(q => (answers[q.n] || []).length).map(q => ({
       number: q.n,
       question: q.question,
-      selectedOptions: answers[q.n].map(index => q.options[index])
+      selectedOptions: answers[q.n].map(index => q.options[index]),
+      selectedIndices: answers[q.n]
     }));
-    await ExamStore.saveResult({
+    const saved = await ExamStore.saveResult({
       student,
       submittedAt: new Date().toISOString(),
-      score,
-      totalPoints: total,
-      correct,
-      answered: answeredQuestions.length,
-      questionCount: qs.length,
       answeredQuestions,
       tabChanges,
       reason
     });
+    $('resScore').textContent = `${saved.score} / ${saved.totalPoints}`;
+    $('resDetail').textContent = `Correct: ${saved.correct} of ${saved.questionCount} | Answered: ${saved.answered}`;
   } catch (error) {
     $('resSaveMessage').textContent = `This result could not be saved: ${error.message}`;
   }

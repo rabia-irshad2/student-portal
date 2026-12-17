@@ -5,65 +5,63 @@
   "questions": [
     {
       "id": 1,
-      "question": "ModelArts provides automated model training and tuning. Developers do not need to select algorithms or adjust hyperparameters. This function greatly simplifies the development process and improves training efficiency.",
+      "question": "RAM is a non-volatile memory, meaning data remains even after the computer is turned off.",
       "options": ["True", "False"],
-      "answer": [0]
+      "answer": [1]
     },
     {
       "id": 2,
-      "question": "Optical Character Recognition (OCR) is based on various techniques such as image preprocessing, table extraction, text localization, text recognition, and post-processing verification.",
+      "question": "The CPU stands for Central Processing Unit.",
       "options": ["True", "False"],
       "answer": [0]
     },
     {
       "id": 3,
-      "question": "The problem abstraction in the requirement analysis prior to AI application development refers to abstracting, modeling, and converting real-world problems into problems that can be solved by AI.",
+      "question": "A LAN (Local Area Network) typically covers a large geographical area like a country.",
       "options": ["True", "False"],
-      "answer": [0]
+      "answer": [1]
     },
     {
       "id": 4,
-      "question": "AI Gallery is a platform designed to promote cooperation and sharing among AI developers. AI Gallery enables sharing of AI assets such as algorithms, container images, models, and workflows. Developers can directly obtain and use these AI assets, however, they cannot share their own models, algorithms, or datasets to AI Gallery or to others.",
+      "question": "HTTP is a secure protocol used for browsing websites.",
       "options": ["True", "False"],
       "answer": [1]
     },
     {
       "id": 5,
-      "question": "An AI testing task is typically designed to have multiple layers. The algorithm layer focuses on data accuracy, volume, security, and features.",
+      "question": "1 Kilobyte (KB) is equal to 1024 Bytes.",
       "options": ["True", "False"],
-      "answer": [1],
-      "verify": true
+      "answer": [0]
     },
     {
       "id": 6,
-      "question": "The Pangu GNN model is able to make predictions about structured data.",
+      "question": "An Operating System is an example of system software.",
       "options": ["True", "False"],
-      "answer": [0],
-      "verify": true
+      "answer": [0]
     },
     {
       "id": 7,
-      "question": "A diffusion model generates all details of an image at once.",
+      "question": "The IP address 192.168.1.1 is a public IP address commonly used for home routers.",
       "options": ["True", "False"],
       "answer": [1]
     },
     {
       "id": 8,
-      "question": "Machine learning and deep learning are two independent branches of AI. They use different theories to implement AI.",
+      "question": "A Firewall can block unauthorized access to or from a private network.",
+      "options": ["True", "False"],
+      "answer": [0]
+    },
+    {
+      "id": 9,
+      "question": "HTML is a programming language used to create logic in software.",
       "options": ["True", "False"],
       "answer": [1]
     },
     {
-      "id": 9,
-      "question": "Positive prompts are used to help models generate images that meet expectations.",
-      "options": ["True", "False"],
-      "answer": [0]
-    },
-    {
       "id": 10,
-      "question": "The goal of MCP is to create a universal standard to simplify the development and integration of AI applications.",
+      "question": "SSD drives have moving mechanical parts, unlike HDDs.",
       "options": ["True", "False"],
-      "answer": [0]
+      "answer": [1]
     }
   ]
 }

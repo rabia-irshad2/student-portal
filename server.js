@@ -71,6 +71,48 @@ function validateSettings(settings) {
   return result;
 }
 
+function getPublicQuestionSets(questionSets) {
+  return questionSets.map(set => ({
+    ...set,
+    questions: set.questions.map(question => {
+      const { answer, verify, ...publicQuestion } = question;
+      return publicQuestion;
+    })
+  }));
+}
+
+function calculateResult(result) {
+  let number = 0;
+  let score = 0;
+  let correct = 0;
+  let totalPoints = 0;
+
+  store.questionSets.forEach(set => {
+    set.questions.forEach(question => {
+      number++;
+      totalPoints += set.points;
+      const submitted = (result.answeredQuestions || []).find(answer => answer.number === number);
+      const selectedIndices = submitted && Array.isArray(submitted.selectedIndices)
+        ? submitted.selectedIndices
+        : [];
+      const selected = [...new Set(selectedIndices)].sort((a, b) => a - b);
+      const expected = [...question.answer].sort((a, b) => a - b);
+      if (selected.length === expected.length &&
+          selected.every((value, index) => value === expected[index])) {
+        score += set.points;
+        correct++;
+      }
+    });
+  });
+
+  return {
+    score,
+    correct,
+    totalPoints,
+    questionCount: number
+  };
+}
+
 async function initializeStore() {
   await fs.mkdir(dataDirectory, { recursive: true });
   try {
@@ -176,7 +218,9 @@ async function handleApi(request, response, pathname) {
     }
 
     if (pathname === '/api/questions' && request.method === 'GET') {
-      return respond(response, 200, store.questionSets);
+      return respond(response, 200, isAdminSession(request)
+        ? store.questionSets
+        : getPublicQuestionSets(store.questionSets));
     }
     if (pathname === '/api/questions' && request.method === 'PUT') {
       store.questionSets = validateQuestionSets(await readJson(request));
@@ -197,15 +241,16 @@ async function handleApi(request, response, pathname) {
     if (pathname === '/api/results' && request.method === 'POST') {
       const result = await readJson(request);
       if (!result || typeof result.student !== 'string' || !result.student.trim() ||
-          typeof result.submittedAt !== 'string' || !Number.isFinite(result.score) ||
-          !Number.isFinite(result.totalPoints) || !Number.isInteger(result.answered) ||
-          !Number.isInteger(result.questionCount) || !Number.isInteger(result.tabChanges) ||
+          typeof result.submittedAt !== 'string' || !Number.isInteger(result.tabChanges) ||
           !Array.isArray(result.answeredQuestions)) {
         throw new Error('The submitted exam result is invalid.');
       }
+      const calculated = calculateResult(result);
       const saved = {
         ...result,
         student: result.student.trim(),
+        ...calculated,
+        answered: result.answeredQuestions.length,
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
       };
       store.results.push(saved);

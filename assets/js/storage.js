@@ -5,7 +5,7 @@ const ExamStore = (() => {
     { section: 'Multiple Choices', type: 'multiple' }
   ];
 
-  function validateQuestionSets(sets) {
+  function validateQuestionSets(sets, requireAnswers = true) {
     if (!Array.isArray(sets) || sets.length !== sources.length) {
       throw new Error('The question bank must contain all three question sections.');
     }
@@ -21,11 +21,11 @@ const ExamStore = (() => {
         if (!question || typeof question.question !== 'string' || !question.question.trim() ||
             !Array.isArray(question.options) || question.options.length < 2 ||
             question.options.some(option => typeof option !== 'string' || !option.trim()) ||
-            !Array.isArray(question.answer) || question.answer.length === 0 ||
-            question.answer.some(answer => !Number.isInteger(answer) || answer < 0 || answer >= question.options.length)) {
+            (requireAnswers && (!Array.isArray(question.answer) || question.answer.length === 0 ||
+            question.answer.some(answer => !Number.isInteger(answer) || answer < 0 || answer >= question.options.length)))) {
           throw new Error(`Invalid question ${questionIndex + 1} in ${source.section}.`);
         }
-        if (source.type !== 'multiple' && question.answer.length !== 1) {
+        if (requireAnswers && source.type !== 'multiple' && question.answer.length !== 1) {
           throw new Error(`Question ${questionIndex + 1} in ${source.section} must have one correct answer.`);
         }
       });
@@ -45,7 +45,10 @@ const ExamStore = (() => {
   }
 
   async function loadQuestionSets() {
-    return validateQuestionSets(await request('/api/questions'));
+    const questionSets = await request('/api/questions');
+    const hasAnswers = questionSets.every(set =>
+      set.questions.every(question => Array.isArray(question.answer)));
+    return validateQuestionSets(questionSets, hasAnswers);
   }
 
   async function saveQuestionSets(sets) {
